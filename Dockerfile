@@ -64,6 +64,8 @@ COPY --from=build /src/java/modules/ViddyoopCore/target/viddyoop-core-1.0.0-SNAP
 COPY --chmod=0755 scripts/entrypoint.sh /usr/local/bin/viddyoop
 WORKDIR /app
 USER 1000:1000
+# MKVToolNix uses the locale for JSON output, including subtitle track names.
+ENV LANG=C.UTF-8
 ENTRYPOINT ["/usr/local/bin/viddyoop"]
 CMD ["pipeline"]
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 CMD ["/usr/local/bin/viddyoop", "health"]
